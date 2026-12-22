@@ -92,7 +92,7 @@ Dataset releases:
 ## Model checkpoint
 
 The domain-adapted backbone behind the paper results is published as a release
-asset: [teacher_checkpoint.pth](https://github.com/LlemoningL/primates-ID/releases/download/models-v1/teacher_checkpoint.pth)
+asset: [primateid_ckpt.pth](https://github.com/LlemoningL/primates-ID/releases/download/models-v1/primateid_ckpt.pth)
 (457 MB; checksums and load instructions in the
 [release notes](https://github.com/LlemoningL/primates-ID/releases/tag/models-v1)).
 Pass it to any tool via `--checkpoint`, or load it programmatically with
