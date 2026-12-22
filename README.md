@@ -87,7 +87,9 @@ and outputs. Every command also runs as `python -m primatid.<module>`.
 suite; it contains no real images.
 
 Dataset releases:
-[PrimateID-datasets](https://www.modelscope.cn/datasets/mixertruck/PrimateID-datasets).
+[PrimateID-datasets](https://www.modelscope.cn/datasets/mixertruck/PrimateID-datasets),
+mirrored on Hugging Face as
+[primateid-datasets](https://huggingface.co/datasets/DogzzogD/primateid-datasets).
 
 ## Model checkpoint
 

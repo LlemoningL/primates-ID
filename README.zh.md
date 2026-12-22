@@ -81,7 +81,8 @@ primatid-run-ce --checkpoint /path/to/backbone.pth \
 （4 物种 × 2 个体 × 6 图），供测试套件使用；不含真实图像。
 
 数据集发布：
-[PrimateID-datasets](https://www.modelscope.cn/datasets/mixertruck/PrimateID-datasets)。
+[PrimateID-datasets](https://www.modelscope.cn/datasets/mixertruck/PrimateID-datasets)，
+Hugging Face 镜像：[primateid-datasets](https://huggingface.co/datasets/DogzzogD/primateid-datasets)。
 
 ## 模型权重
 
