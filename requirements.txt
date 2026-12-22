@@ -1,0 +1,42 @@
+# --------------------------------------------------------
+# PrimateID — CC BY-NC 4.0 (see LICENSE).
+# Derived from ExPLoRA (Apache-2.0) / DINOv2 (CC-BY-NC 4.0); see ATTRIBUTION.md.
+# --------------------------------------------------------
+# PrimateID public runtime dependencies.
+#
+# GPU (CUDA 12.x) machines — install torch/torchvision first, e.g.:
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
+# CPU machines:
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+
+# core deep learning
+torch
+torchvision
+
+# config & CLI (DINOv2 trainer stack)
+omegaconf
+yacs
+fvcore
+iopath
+pyyaml
+
+# data
+numpy<2.0
+pandas
+pillow
+scikit-learn          # linear probe (Ridge) + open-set metrics (ROC/AUC)
+opencv-python         # blur (Laplacian variance) quality filter
+tifffile
+
+# logging / misc
+tensorboard
+wandb
+tqdm
+tabulate
+matplotlib
+requests
+absl-py
+ninja
+setproctitle
+packaging
+submitit

@@ -1,0 +1,65 @@
+# --------------------------------------------------------
+# PrimateID — CC BY-NC 4.0 (see LICENSE).
+# Derived from ExPLoRA (Apache-2.0) / DINOv2 (CC-BY-NC 4.0); see ATTRIBUTION.md.
+# --------------------------------------------------------
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "primatid"
+version = "0.1.0"
+description = "PrimateID: domain-adapted DINOv2 + LoRA few-shot primate individual identification"
+readme = "README.md"
+license = { text = "CC BY-NC 4.0" }
+requires-python = ">=3.9"
+dependencies = [
+    "torch",
+    "torchvision",
+    "numpy<2.0",
+    "pandas",
+    "pillow",
+    "scikit-learn",
+    "opencv-python",
+    "omegaconf",
+    "yacs",
+    "fvcore",
+    "iopath",
+    "pyyaml",
+    "tensorboard",
+    "wandb",
+    "tqdm",
+    "tabulate",
+    "matplotlib",
+    "requests",
+    "absl-py",
+    "ninja",
+    "setproctitle",
+    "packaging",
+    "submitit",
+    "tifffile",
+]
+
+# Console commands (2026-12-22, user-approved): mirror the module leaves with
+# dashes, for server use; each is exactly equivalent to
+# "python -m primatid.<module with dashes back to dots>" (see README CLI).
+[project.scripts]
+primatid-prepare-species = "primatid.data.prepare_species:main"
+primatid-prepare-individual = "primatid.data.prepare_individual:main"
+primatid-adapt = "primatid.adaptation.train:main"
+primatid-train-ce = "primatid.fewshot.train_ce:main"
+primatid-train-metric = "primatid.fewshot.train_metric:main"
+primatid-train-baseline = "primatid.fewshot.train_baseline:main"
+primatid-run-ce = "primatid.fewshot.run_ce:main"
+primatid-run-metric = "primatid.fewshot.run_metric:main"
+primatid-species-knn = "primatid.eval.species_knn:main"
+primatid-retrieval = "primatid.eval.retrieval:main"
+primatid-linear-probe = "primatid.eval.linear_probe:main"
+primatid-feature-retrieval = "primatid.eval.feature_retrieval:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

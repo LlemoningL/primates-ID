@@ -1,0 +1,47 @@
+# PrimateID CI — clean install + V1/V2 tests + sensitive-word scan
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+
+      - name: Install (clean env, no pre-existing PYTHONPATH)
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e .
+          pip install pytest
+
+      - name: Run tests (V1 unit + V2 smoke)
+        run: python -m pytest tests/ -x
+
+      - name: Sensitive-word scan
+        run: |
+          # Mirrors the local publish gate (gate 1/2). Any hit fails the build.
+          # NOTE: the word lists are stored base64-encoded on purpose: the
+          # scanner is itself part of the public repo, so neither the verbatim
+          # list nor readable fragments of the guarded terms may appear here.
+          # Decode at runtime; do not edit the payloads in place.
+          WORDS=$(echo 'RGF0YV9yYXdfYWxsfGxqbGVtb25pbmd8MjR0ZGlza3zpqazovr7ni5DnjLR8cHJpbWF0ZWZhY2V8dmxtX2F1dG9sYWJlbHxwdWJsaXNoX3BsYW58c2Vzc2lvbl9oYW5kb3Zlcg==' | base64 -d)
+          DSCTX=$(echo 'Lyhnc218bWZkfGxlbXVyfGN0YWl8Y3pvbylbLi9fXFwtXXxcYihnc218bWZkfGxlbXVyfGN0YWl8Y3pvbylcLmNzdlxi' | base64 -d)
+          if grep -rInE "$WORDS" \
+              --exclude-dir=.git --exclude-dir=__pycache__ --exclude-dir=data .; then
+            echo "ERROR: sensitive word found in repository" >&2
+            exit 1
+          fi
+          if grep -rInE "$DSCTX" \
+              --exclude-dir=.git --exclude-dir=__pycache__ .; then
+            echo "ERROR: private dataset path context found" >&2
+            exit 1
+          fi
+          echo "sensitive-word scan clean"

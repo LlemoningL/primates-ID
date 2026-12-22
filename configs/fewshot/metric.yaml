@@ -1,0 +1,25 @@
+# --------------------------------------------------------
+# PrimateID — CC BY-NC 4.0 (see LICENSE).
+# Derived from ExPLoRA (Apache-2.0) / DINOv2 (CC-BY-NC 4.0); see ATTRIBUTION.md.
+# --------------------------------------------------------
+# Experiment-4 protocol: metric-learning few-shot (SupCon / Circle Loss),
+# evaluated by KNN retrieval (Top-1 macro + Recall@k).
+# Reference document — mirror of primatid.fewshot.train_metric defaults.
+protocol: metric
+module: primatid.fewshot.train_metric
+loss: supcon                 # supcon | circle
+supcon_temp: 0.1
+circle_m: 0.25
+circle_gamma: 256.0
+knn_k: 20
+epochs: 100
+patience: 15
+lr: 1.0e-4
+weight_decay: 0.0
+betas: [0.9, 0.999]
+batch_size: 32
+lora_rank: 64
+split_mode: kshot
+k_shots: [5, 10, 15, 20]
+n_splits: 5
+io: auto

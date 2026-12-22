@@ -1,0 +1,15 @@
+# --------------------------------------------------------
+# PrimateID — CC BY-NC 4.0 (see LICENSE).
+# Derived from ExPLoRA (Apache-2.0) / DINOv2 (CC-BY-NC 4.0); see ATTRIBUTION.md.
+# --------------------------------------------------------
+# Strict open-set protocol: individual-level disjoint known/unknown split.
+# Training uses split_mode=individual; evaluation via
+# primatid.eval.feature_retrieval --openset / --frozen-openset.
+protocol: strict-openset
+module: primatid.fewshot.train_ce    # (and train_metric with --split-mode individual)
+split_mode: individual
+open_frac: 0.3333333333333333        # 1/3 of individuals held out as unknown
+open_seeds: [0, 1, 2, 3, 4]
+min_known: 4
+min_unknown: 2
+k_shot: 5

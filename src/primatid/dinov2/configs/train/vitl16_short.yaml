@@ -1,0 +1,10 @@
+# --------------------------------------------------------
+# PrimateID — CC BY-NC 4.0 (see LICENSE).
+# Derived from ExPLoRA (Apache-2.0) / DINOv2 (CC-BY-NC 4.0); see ATTRIBUTION.md.
+# --------------------------------------------------------
+# this corresponds to the default config
+train:
+  dataset_path: ImageNet:split=TRAIN
+  batch_size_per_gpu: 64
+student:
+  block_chunks: 4

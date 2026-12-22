@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.eggs/
+.venv/
+venv/
+
+# Training / experiment outputs (never commit)
+experiments/
+results/
+wandb/
+*.pth
+*.pt
+*.npy
+*.npz
+
+# Datasets (user-provided; only synthetic sample/ is committed)
+data/*
+!data/sample/
+
+# Logs & local state
+*.log
+*.jsonl
+.DS_Store
+.ipynb_checkpoints/

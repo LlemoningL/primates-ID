@@ -1,0 +1,19 @@
+# --------------------------------------------------------
+# PrimateID — CC BY-NC 4.0 (see LICENSE).
+# Derived from ExPLoRA (Apache-2.0) / DINOv2 (CC-BY-NC 4.0); see ATTRIBUTION.md.
+# --------------------------------------------------------
+# Experiment-2 protocol: LoRA + cross-entropy few-shot fine-tuning.
+# Reference document — mirror of primatid.fewshot.train_ce defaults.
+protocol: ce_lora
+module: primatid.fewshot.train_ce
+epochs: 100
+patience: 15
+lr: 1.0e-4
+weight_decay: 0.0
+betas: [0.9, 0.999]
+batch_size: 32
+lora_rank: 64
+split_mode: kshot            # kshot | individual (strict open-set)
+k_shots: [5, 10, 15, 20]
+n_splits: 5
+io: auto                     # ram | lazy (auto: ram below 40000 images)

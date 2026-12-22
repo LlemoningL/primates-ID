@@ -1,0 +1,95 @@
+# --------------------------------------------------------
+# PrimateID — CC BY-NC 4.0 (see LICENSE).
+# Derived from ExPLoRA (Apache-2.0) / DINOv2 (CC-BY-NC 4.0); see ATTRIBUTION.md.
+# --------------------------------------------------------
+MODEL:
+  WEIGHTS: ''
+train:
+  batch_size_per_gpu: 32
+  dataset_path: fmow:train.csv
+  centering: sinkhorn_knopp
+  OFFICIAL_EPOCH_LENGTH: 800
+  num_workers: 8
+evaluation:
+  eval_period_iterations: 8000
+student:
+  arch: vit_base
+  patch_size: 14
+  drop_path_rate: 0.0
+  ffn_layer: mlp
+  block_chunks: 0
+  pretrained_weights: ''
+  num_register_tokens: 0
+teacher:
+  momentum_teacher: 0.994
+optim:
+  epochs: 120
+  weight_decay: 0.0
+  weight_decay_end: 0.0
+  base_lr: 5.0e-4
+  warmup_epochs: 10
+  min_lr: 1.0e-6
+  layerwise_decay: 1.0
+  clip_grad: 3.0
+  freeze_last_layer_epochs: 20
+  backbone_freeze_epochs: 30
+  scaling_rule: "none"
+crops:
+  local_crops_number: 8
+  local_crops_size: 98
+compute_precision:
+  grad_scaler: true
+  teacher:
+    backbone:
+      sharding_strategy: NO_SHARD
+      mixed_precision:
+        param_dtype: fp16
+        reduce_dtype: fp16
+        buffer_dtype: fp32
+    dino_head:
+      sharding_strategy: NO_SHARD
+      mixed_precision:
+        param_dtype: fp16
+        reduce_dtype: fp16
+        buffer_dtype: fp32
+    ibot_head:
+      sharding_strategy: NO_SHARD
+      mixed_precision:
+        param_dtype: fp16
+        reduce_dtype: fp16
+        buffer_dtype: fp32
+  student:
+    backbone:
+      sharding_strategy: NO_SHARD
+      mixed_precision:
+        param_dtype: fp16
+        reduce_dtype: fp16
+        buffer_dtype: fp32
+    dino_head:
+      sharding_strategy: NO_SHARD
+      mixed_precision:
+        param_dtype: fp16
+        reduce_dtype: fp32
+        buffer_dtype: fp32
+    ibot_head:
+      sharding_strategy: NO_SHARD
+      mixed_precision:
+        param_dtype: fp16
+        reduce_dtype: fp32
+        buffer_dtype: fp32
+lora:
+  type: lora
+  rank: 64
+  layers:
+    - attn
+  unfreeze_blocks:
+    - 11
+  unfreeze_embed: false
+  unfreeze_cls_token: true
+  unfreeze_norm: true
+  attn_key: false
+  attn_proj: false
+dino:
+  head_n_prototypes: 4096
+ibot:
+  head_n_prototypes: 4096
