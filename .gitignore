@@ -26,3 +26,6 @@ data/*
 *.jsonl
 .DS_Store
 .ipynb_checkpoints/
+
+# Generated sample data (regenerate: scripts/make_sample_data.py; smoke test self-generates)
+data/

@@ -1,9 +1,0 @@
-{
-  "n_species": 4,
-  "n_individuals": 8,
-  "n_images_per_individual": 6,
-  "image_size": 128,
-  "seed": 42,
-  "total_images_written": 96,
-  "note": "synthetic sample data \u2014 no real images"
-}
