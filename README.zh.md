@@ -83,6 +83,13 @@ primatid-run-ce --checkpoint /path/to/backbone.pth \
 数据集发布：
 [PrimateID-datasets](https://www.modelscope.cn/datasets/mixertruck/PrimateID-datasets)。
 
+## 模型权重
+
+论文结果所用的域适应骨干以 release 附件发布：
+[teacher_checkpoint.pth](https://github.com/LlemoningL/primates-ID/releases/download/models-v1/teacher_checkpoint.pth)
+（457 MB；校验和与加载方法见 [release notes](https://github.com/LlemoningL/primates-ID/releases/tag/models-v1)）。
+任意工具经 `--checkpoint` 传入，或代码中用 `primatid.common.models.load_backbone` 加载。
+
 ## 测试
 
 ```bash

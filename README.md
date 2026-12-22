@@ -89,6 +89,15 @@ suite; it contains no real images.
 Dataset releases:
 [PrimateID-datasets](https://www.modelscope.cn/datasets/mixertruck/PrimateID-datasets).
 
+## Model checkpoint
+
+The domain-adapted backbone behind the paper results is published as a release
+asset: [teacher_checkpoint.pth](https://github.com/LlemoningL/primates-ID/releases/download/models-v1/teacher_checkpoint.pth)
+(457 MB; checksums and load instructions in the
+[release notes](https://github.com/LlemoningL/primates-ID/releases/tag/models-v1)).
+Pass it to any tool via `--checkpoint`, or load it programmatically with
+`primatid.common.models.load_backbone`.
+
 ## Testing
 
 ```bash
